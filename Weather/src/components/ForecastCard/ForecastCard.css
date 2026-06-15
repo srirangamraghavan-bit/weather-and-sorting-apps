@@ -1,0 +1,152 @@
+/* Hourly scrollable timeline */
+.hourly-timeline-container {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.hourly-item-card {
+  flex: 0 0 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  gap: 8px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.hourly-item-card:hover {
+  border-color: var(--primary);
+  background: rgba(37, 99, 235, 0.05);
+  transform: translateY(-2px);
+}
+
+.hourly-time {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.hourly-temp {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.hourly-metric {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 7-Day cards list */
+.daily-forecast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.daily-item-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.daily-item-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.daily-item-summary:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.daily-date-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.daily-day-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  min-width: 100px;
+  text-align: left;
+}
+
+.daily-temp-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.temp-max {
+  color: var(--text-main);
+  font-size: 1.05rem;
+}
+
+.temp-min {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Expanded detailed stats */
+.daily-expanded-details {
+  border-top: 1px solid var(--card-border);
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.01);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+  animation: slideDown 0.3s ease forwards;
+}
+
+html.dark .daily-expanded-details {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.expanded-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expanded-stat-lbl {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.expanded-stat-val {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}

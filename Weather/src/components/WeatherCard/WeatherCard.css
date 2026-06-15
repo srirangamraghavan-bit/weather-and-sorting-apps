@@ -1,0 +1,203 @@
+.weather-card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.weather-header-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.city-title-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.city-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 2.2rem;
+  letter-spacing: -0.5px;
+}
+
+.fav-toggle-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+}
+
+.fav-toggle-btn:hover, .fav-toggle-btn.is-fav {
+  color: #eab308;
+  border-color: #eab308;
+  background: rgba(234, 179, 8, 0.05);
+}
+
+.weather-main-display {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.temp-large {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 5rem;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--text-main) 40%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.condition-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.condition-text {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--text-main);
+}
+
+.feels-like-text {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Metric Detail Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.metric-item-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  gap: 10px;
+}
+
+.metric-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.metric-icon {
+  opacity: 0.85;
+}
+
+.metric-value {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-main);
+}
+
+/* AQI Panel styling */
+.aqi-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.aqi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.aqi-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.aqi-badge {
+  padding: 4px 12px;
+  border-radius: 100px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.aqi-bar-container {
+  height: 6px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+html.dark .aqi-bar-container {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.aqi-progress-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.aqi-details-subgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 12px;
+  font-size: 0.8rem;
+}
+
+.aqi-sub-item {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--card-border);
+  align-items: center;
+  text-align: center;
+}
+
+.aqi-sub-val {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+@media (max-width: 600px) {
+  .city-name {
+    font-size: 1.75rem;
+  }
+  
+  .temp-large {
+    font-size: 3.75rem;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
